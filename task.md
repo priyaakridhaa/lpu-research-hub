@@ -1,0 +1,38 @@
+# LPU Research & Project Hub Task Checklist
+
+- [x] **Phase 1: Project Setup and Environments**
+  - [x] Create project directories (`lpu-research-hub/backend` and `lpu-research-hub/frontend`)
+  - [x] Initialize Python environment and `requirements.txt` in backend
+  - [x] Initialize Next.js project and standard configuration in frontend
+- [x] **Phase 2: Backend Database & Seeds**
+  - [x] Create database models (SQLAlchemy) in `backend/app/models`
+  - [x] Create Pydantic schemas in `backend/app/schemas`
+  - [x] Implement database connection and fallback database SQLite path configuration in `backend/app/database.py`
+  - [x] Implement `backend/app/database_seed.py` containing complete records for all 20 domains, 40+ project plans, roadmaps, and details
+  - [x] Verify seed execution and database initial state
+- [x] **Phase 3: Backend Services & API Routers**
+  - [x] Create fallback AI service in `backend/app/services/ai_service.py` to generate roadmaps, viva questions, gaps, and resume recommendations
+  - [x] Implement API routers (`auth.py`, `domains.py`, `projects.py`, `research.py`, `ai_tools.py`, `dashboard.py`)
+  - [x] Hook routers into `backend/app/main.py` and implement health-checks
+- [x] **Phase 4: Frontend Framework & Contexts**
+  - [x] Build global layout and styling defaults in `frontend/src/app/globals.css` and `tailwind.config.js`
+  - [x] Build global states: `AuthContext` (supporting easy Student/Faculty/Admin switching) and UI settings (dark/light themes)
+- [x] **Phase 5: Reusable Glassmorphism Components**
+  - [x] Build layout assets (`navbar.tsx`, `sidebar.tsx`)
+  - [x] Build visual nodes (`glass-card.tsx`, `sparkle-ai.tsx`, `timeline.tsx`, `chart-view.tsx`)
+- [x] **Phase 6: Core View Pages**
+  - [x] Implement Vercel-like Home Landing Page (`src/app/page.tsx`)
+  - [x] Implement Domain Grid Hub Page (`src/app/domains/page.tsx`) and Domain Detail View (`src/app/domains/[slug]/page.tsx`)
+  - [x] Implement Project Details Page (`src/app/project/[id]/page.tsx`) including Mermaid timeline and sub-resources
+  - [x] Implement Research Topic Page (`src/app/research/[id]/page.tsx`)
+- [x] **Phase 7: Advanced Interactive Panels**
+  - [x] Implement AI Recommendation Form and recommendations dashboard (`src/app/recommend/page.tsx`)
+  - [x] Implement AI Playground containing the 8 bonus interactive generator tools (`src/app/ai-tools/page.tsx`)
+  - [x] Implement Resource list index with filtering options (`src/app/resources/page.tsx`)
+- [x] **Phase 8: Role Dashboards**
+  - [x] Implement Student dashboard with checklist tracker and stats (`src/app/dashboard/student/page.tsx`)
+  - [x] Implement Faculty dashboard with submissions approval and uploads (`src/app/dashboard/faculty/page.tsx`)
+  - [x] Implement Admin dashboard with aggregate system stats and charts (`src/app/dashboard/admin/page.tsx`)
+- [x] **Phase 9: Verification & Walkthrough**
+  - [x] Perform Next.js production builds and verify code correctness
+  - [x] Generate walk-through records with execution summaries
