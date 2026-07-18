@@ -13,7 +13,7 @@ export const Navbar: React.FC = () => {
   const [notifOpen, setNotifOpen] = useState(false);
 
   const rolesList: { name: RoleType; label: string; desc: string; icon: React.ReactNode }[] = [
-    { name: "student", label: "Student Mode", desc: "Rahul Sharma (CSE)", icon: <GraduationCap className="w-4 h-4 text-purple-400" /> },
+    { name: "student", label: "Student Mode", desc: "Rahul Sharma (CSE)", icon: <GraduationCap className="w-4 h-4 text-primary" /> },
     { name: "faculty", label: "Faculty Mode", desc: "Dr. Rajesh Kumar", icon: <UserIcon className="w-4 h-4 text-emerald-400" /> },
     { name: "admin", label: "Admin Mode", desc: "System Manager", icon: <Shield className="w-4 h-4 text-blue-400" /> }
   ];
@@ -32,7 +32,7 @@ export const Navbar: React.FC = () => {
     switch (r) {
       case "admin": return "bg-blue-500/10 text-blue-400 border border-blue-500/20";
       case "faculty": return "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
-      default: return "bg-purple-500/10 text-purple-400 border border-purple-500/20";
+      default: return "bg-primary/10 text-primary border border-primary/20";
     }
   };
 
@@ -42,13 +42,18 @@ export const Navbar: React.FC = () => {
         <button onClick={toggleSidebar} className="md:hidden p-2 hover:bg-white/5 rounded-lg text-foreground">
           <Menu className="w-5 h-5" />
         </button>
-        <Link href="/" className="flex items-center gap-2">
-          <span className="font-heading font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-indigo-300">
-            LPU Research Hub
-          </span>
-          <span className="text-[10px] font-medium bg-purple-500/20 text-purple-300 px-1.5 py-0.5 rounded border border-purple-500/30">
-            CO-PILOT
-          </span>
+        <Link href="/" className="flex items-center gap-3 select-none">
+          <div className="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#ee7e05] to-[#fdbb74] flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+            <span className="font-heading font-black text-xs text-black">LPU</span>
+          </div>
+          <div className="flex flex-col text-left leading-none">
+            <span className="font-heading font-black text-sm tracking-wide text-foreground">
+              LPU <span className="text-[#ee7e05]">RESEARCH</span>
+            </span>
+            <span className="text-[9px] font-sans font-bold tracking-widest text-muted-foreground uppercase mt-0.5">
+              & PROJECT PORTAL
+            </span>
+          </div>
         </Link>
       </div>
 
@@ -83,7 +88,7 @@ export const Navbar: React.FC = () => {
                         <div className="text-[11px] text-muted-foreground">{r.desc}</div>
                       </div>
                     </div>
-                    {role === r.name && <Check className="w-4 h-4 text-purple-400 shrink-0" />}
+                    {role === r.name && <Check className="w-4 h-4 text-primary shrink-0" />}
                   </button>
                 ))}
               </div>
@@ -107,7 +112,7 @@ export const Navbar: React.FC = () => {
           >
             <Bell className="w-4 h-4" />
             {notifications.some(n => !n.read) && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-purple-500 rounded-full animate-pulse" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full animate-pulse" />
             )}
           </button>
 
@@ -115,7 +120,7 @@ export const Navbar: React.FC = () => {
             <div className="absolute right-0 mt-2 w-80 glass-panel border border-white/10 rounded-xl shadow-2xl p-1 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               <div className="px-3 py-2 border-b border-white/5 flex items-center justify-between">
                 <span className="text-xs font-semibold text-foreground">Notifications</span>
-                <span className="text-[10px] text-purple-400 font-medium">LPU Hub Logs</span>
+                <span className="text-[10px] text-primary font-medium">LPU Hub Logs</span>
               </div>
               <div className="max-h-64 overflow-y-auto mt-1 p-1 space-y-1">
                 {notifications.length === 0 ? (
@@ -141,7 +146,7 @@ export const Navbar: React.FC = () => {
         {/* User Session Profile Indicator */}
         {user && (
           <div className="flex items-center gap-2 border-l border-white/10 pl-3">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center font-bold text-sm text-white">
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ee7e05] to-orange-500 flex items-center justify-center font-bold text-sm text-black">
               {user.full_name[0]}
             </div>
             <div className="hidden lg:block text-left">
